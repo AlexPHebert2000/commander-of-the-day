@@ -1,11 +1,19 @@
 import { useState } from 'react'
 import { searchScryfall } from './scripts/scryfall'
-import SearchBar from './components/SearchBar'  
+import SearchResults from './views/SearchResults'
+import SearchBar from './components/SearchBar' 
 
 function App() {
+  const loc = location.pathname
   return (
     <>
-      <SearchBar/>
+      {
+        loc.includes("search") ? <SearchResults /> : 
+        <>
+          <SearchBar />
+          Home
+        </>
+      }
     </>
   )
 }
