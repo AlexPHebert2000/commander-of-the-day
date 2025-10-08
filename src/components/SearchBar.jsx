@@ -8,7 +8,7 @@ export default ({value = ""}) => {
   }
   const handleSubmit = async (e) => {
     if (input === ""){return}
-    window.navigation.navigate(`${location.hostname}/search?q=${input}`)
+    window.navigation.navigate(`/search?q=${input}`)
   }
   const handleKeyPress = async(e) => {
     if (e.key === 'Enter'){handleSubmit}
