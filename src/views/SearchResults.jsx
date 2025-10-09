@@ -21,7 +21,6 @@ export default () => {
 
   return (
     <div id="container">
-      <SearchBar value={query}/>
       {
         isLoading ? <p>Please Wait</p> :
 

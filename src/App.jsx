@@ -1,21 +1,13 @@
-import { useReducer, useEffect, useState } from 'react'
+import { useReducer } from 'react'
 import SearchResults from './views/SearchResults'
 import SearchBar from './components/SearchBar' 
-import { searchScryfall } from './scripts/scryfall'
-import { includesCard, indexOfCard } from './scripts/searchDecklist'
+import { indexOfCard } from './scripts/searchDecklist'
+import DeckList from './views/DeckList'
 
 function App() {
+  const query = location.search.slice(3);
 
-  useEffect(() => {
-    const getCard = async () => {
-      setCard((await searchScryfall('jodah the unifier')).data[0])
-    }
-    getCard();
-  }, [])
-  const [card, setCard] = useState({});
-
-  const loc = location.pathname
-
+  //Decklist state management
   const decklistReducer = (state, {type, payload}) => {
     console.log(state)
     switch(type) {
@@ -50,36 +42,23 @@ function App() {
     }
   }
   const [decklist, decklistDispatch] = useReducer(decklistReducer, {list: []});
+
+  const router = () => {
+    const loc = location.pathname;
+    switch(loc){
+      case("/search"):
+        return <SearchResults />
+      default:
+        return <DeckList deck={decklist} />
+    }
+  }
+
   return (
-    <>
-      {
-        loc.includes("search") ? <SearchResults /> : 
-        <>
-          <SearchBar />
-          <div>
-            {
-              card ?
-              <div>
-                <p>{card.name}</p>
-                <button onClick={() => decklistDispatch({type: 'add', payload: card})}>Add Card</button>
-                <button onClick={() => decklistDispatch({type: 'remove', payload: card})}>Remove Card</button>
-                <button onClick={() => decklistDispatch({type: 'increase', payload: card})}>increase Card</button>
-                <button onClick={() => decklistDispatch({type: 'decrease', payload: card})}>decrease Card</button>
-              </div> :
-              <p>Please Wait</p>
-            }
-          </div>
-          <hr/>
-          <ul>
-            {
-              decklist.list.map((card) => (
-                <li key={Math.random()}>{card.count} : {card.card.name}</li>
-              ))
-            }
-          </ul>
-        </>
-      }
-    </>
+    <div id="app-container">
+      <SearchBar value={query}/>
+      <hr/>
+      {router()}
+    </div>
   )
 }
 
