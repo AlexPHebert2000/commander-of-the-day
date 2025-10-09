@@ -1,10 +1,10 @@
 # Roadmap
 ## MVP
-* [ ] Search for cards using Scryfall api
-  * [ ] request helper
-  * [ ] search bar
-  * [ ] search results card list state
-  * [ ] search results view
+* [x] Search for cards using Scryfall api
+  * [x] request helper
+  * [x] search bar
+  * [x] search results card list state
+  * [x] search results view
 * [ ] Edit decklist
   * [ ] decklist state
   * [ ] add card to decklist
