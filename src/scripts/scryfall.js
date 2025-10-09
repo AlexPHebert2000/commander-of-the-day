@@ -5,7 +5,14 @@ export const searchScryfall = async (queryString) => {
   
   const data = await response.json();
   if (data?.data){
-    data.data = data.data.map((card) => card.card_faces ? new DoubleFacedCard(card) : new Card(card))
+    data.data = data.data.map((card) => {
+      try {
+        return card.card_faces ? new DoubleFacedCard(card) : new Card(card)
+      }
+      catch (err) {
+        return null
+      }
+    }).filter((card) => card)
   }
   return data;
 }
